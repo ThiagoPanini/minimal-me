@@ -26,7 +26,7 @@ RUN printf '%s' "$COMMIT" | grep -Eq '^[0-9a-f]{40}$' \
       || { echo "COMMIT precisa ser o SHA de 40 caracteres do commit" >&2; exit 1; } \
  && printf '{"commit":"%s"}\n' "$COMMIT" > apps/web/out/version.json
 
-FROM ghcr.io/nginx/nginx-unprivileged:1.31.9-alpine-slim@sha256:75e85a09b0f25bd46d49a9fd85589ffa70b0459c8ed5ee0dc6596fd642e1f829
+FROM ghcr.io/nginx/nginx-unprivileged:1.31.10-alpine-slim@sha256:fb5a2e7312fbeb24915eae41ed734b0ad0dcb1d58c25fd02087a09f548905c7c
 COPY apps/web/nginx/ /etc/nginx/conf.d/
 COPY --from=build /repo/apps/web/out/ /usr/share/nginx/html/
 EXPOSE 8080
