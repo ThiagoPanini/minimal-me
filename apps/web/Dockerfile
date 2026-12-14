@@ -2,7 +2,7 @@
 # Imagem da Home: o build do Next roda aqui dentro, e o nginx serve o export.
 # Contexto de build: a raiz do repositório (a web lê `docs/design/system/`).
 
-FROM node:24.23.0-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143 AS build
+FROM node:24.24.0-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7 AS build
 # Na `main`, a SBOM da imagem publicada cobre também este estágio, com as dependências da build.
 ARG BUILDKIT_SBOM_SCAN_STAGE=true
 WORKDIR /repo
@@ -26,7 +26,7 @@ RUN printf '%s' "$COMMIT" | grep -Eq '^[0-9a-f]{40}$' \
       || { echo "COMMIT precisa ser o SHA de 40 caracteres do commit" >&2; exit 1; } \
  && printf '{"commit":"%s"}\n' "$COMMIT" > apps/web/out/version.json
 
-FROM ghcr.io/nginx/nginx-unprivileged:1.31.10-alpine-slim@sha256:9e566993fed30927f10e31dfceb22912b5390f1d8b475f7a804ae38d9fdeb69c
+FROM ghcr.io/nginx/nginx-unprivileged:1.31.11-alpine-slim@sha256:9a8911e851d2d43483d4972312b9b46da6f05afb5ac5d28e77ddcf0710d829dc
 COPY apps/web/nginx/ /etc/nginx/conf.d/
 COPY --from=build /repo/apps/web/out/ /usr/share/nginx/html/
 EXPOSE 8080
