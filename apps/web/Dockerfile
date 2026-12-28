@@ -2,7 +2,7 @@
 # Imagem da Home: o build do Next roda aqui dentro, e o nginx serve o export.
 # Contexto de build: a raiz do repositório (a web lê `docs/design/system/`).
 
-FROM node:24.24.0-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7 AS build
+FROM node:24.24.0-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6 AS build
 # Na `main`, a SBOM da imagem publicada cobre também este estágio, com as dependências da build.
 ARG BUILDKIT_SBOM_SCAN_STAGE=true
 WORKDIR /repo
